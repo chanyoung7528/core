@@ -1,5 +1,4 @@
 {
-  "extends": ["plugin:storybook/recommended"],
+  "extends": ["@repo/eslint-config/library"],
   "rules": {}
 }
-
