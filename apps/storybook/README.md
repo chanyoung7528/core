@@ -1,49 +1,48 @@
-# Storybook
+# Storybook App
 
-UI 컴포넌트 문서화를 위한 Storybook 앱입니다.
+MZ UI 디자인 시스템 문서 및 컴포넌트 개발 환경
 
-## Storybook 실행
+## 개발 서버 실행
 
 ```bash
 pnpm dev
-# 또는
-pnpm storybook
 ```
 
 → http://localhost:6006 에서 확인
 
-## Storybook 빌드
+## 빌드
+
+정적 사이트로 빌드:
 
 ```bash
 pnpm build
-# 또는
-pnpm build-storybook
+```
+
+빌드 결과물: `storybook-static/`
+
+## 구조
+
+```
+apps/storybook/
+├── .storybook/
+│   ├── main.ts       # Storybook 메인 설정
+│   └── preview.ts    # 전역 데코레이터 및 스타일
+└── package.json
 ```
 
 ## 스토리 작성
 
-UI 컴포넌트의 스토리는 `packages/ui/src/` 디렉토리에 `.stories.tsx` 파일로 작성합니다.
+스토리는 각 패키지에 함께 작성합니다:
 
-예시:
-```tsx
-// packages/ui/src/button.stories.tsx
-import type { Meta, StoryObj } from '@storybook/react';
-import { Button } from './button';
-
-const meta = {
-  title: 'Components/Button',
-  component: Button,
-  tags: ['autodocs'],
-} satisfies Meta<typeof Button>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Primary: Story = {
-  args: {
-    children: 'Button',
-    variant: 'primary',
-  },
-};
+```
+packages/core/src/components/
+├── Button.tsx
+└── Button.stories.tsx   # 여기에 스토리 작성
 ```
 
+Storybook이 자동으로 감지하여 표시합니다.
+
+## 참고
+
+- [Storybook 공식 문서](https://storybook.js.org/docs)
+- [개발 가이드](../../DEVELOPER.md)

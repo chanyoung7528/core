@@ -1,18 +1,14 @@
 {
+  "extends": "../../packages/typescript-config/base.json",
   "compilerOptions": {
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "jsx": "react-jsx",
-    "module": "ESNext",
-    "target": "ES2022",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
+    "outDir": "./dist",
+    "baseUrl": ".",
     "skipLibCheck": true,
-    "strict": true,
-    "noEmit": true
+    "jsx": "react-jsx",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
-  "include": [".storybook/**/*", "**/*.ts", "**/*.tsx"],
-  "exclude": ["node_modules", "storybook-static"]
+  "include": [".storybook/**/*", "src/**/*", "stories/**/*"],
+  "exclude": ["node_modules"]
 }
-
